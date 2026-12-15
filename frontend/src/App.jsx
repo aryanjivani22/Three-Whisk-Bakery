@@ -1,3 +1,4 @@
+import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import StoreLayout from './layouts/StoreLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
