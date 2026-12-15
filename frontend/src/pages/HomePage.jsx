@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import Button from '../components/Button.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
+import ValuePropositions from '../components/ValuePropositions.jsx';
+import ReviewSlider from '../components/ReviewSlider.jsx';
 
 const heroSlides = [
   {
@@ -49,6 +51,8 @@ export default function HomePage() {
       <HeroCarousel slides={heroSlides} />
       <section className="bg-[#f7eee5] py-20"><div className="page-shell"><div className="mb-10 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cocoa">A few house favorites</p><h2 className="mt-3 font-display text-4xl">The good stuff.</h2></div><Link to="/shop" className="hidden items-center gap-2 text-sm font-semibold sm:flex">See everything <ArrowRight size={16} /></Link></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{favorites.map((product, index) => <ProductCard key={product.name} product={product} index={index} />)}</div><Link to="/shop" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold sm:hidden">See everything <ArrowRight size={16} /></Link></div></section>
       <section id="story" className="page-shell grid gap-10 py-24 md:grid-cols-2 md:items-center"><div className="pastry-art grid aspect-square max-h-[440px] place-items-center rounded-[32px]"><span className="text-8xl">🧁</span></div><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cocoa">A neighborhood kind of bakery</p><h2 className="mt-4 font-display text-4xl leading-tight">Good things take time.<br />So we take our time.</h2><p className="mt-5 max-w-lg leading-7 text-ink/65">We believe the best days begin with warm pastry and a reason to slow down. Every batch is mixed, folded, and finished by hand with ingredients we feel good about.</p><Link to="/shop" className="mt-7 inline-block"><Button variant="secondary">Meet your next treat</Button></Link></div></section>
+      <ValuePropositions />
+      <ReviewSlider />
     </>
   );
 }
