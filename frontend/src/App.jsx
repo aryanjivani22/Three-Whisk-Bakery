@@ -14,6 +14,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
 const CartPage = lazy(() => import('./pages/CartPage.jsx'));
 const AccountPage = lazy(() => import('./pages/AccountPage.jsx'));
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage.jsx'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage.jsx'));
 const AdminSectionPage = lazy(() => import('./pages/AdminSectionPage.jsx'));
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="cart" element={<CartPage />} />
           <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="account" element={<AccountPage />} />
           </Route>

@@ -41,12 +41,20 @@ export function AuthProvider({ children }) {
     return result.user;
   }, []);
 
+  const register = useCallback(async (details) => {
+    const result = await authService.register(details);
+    localStorage.setItem(TOKEN_KEY, result.token);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(result.user));
+    setUser(result.user);
+    return result.user;
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(STORAGE_KEY);
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, login, logout, isLoading, isAuthenticated: Boolean(user) }), [user, login, logout, isLoading]);
+  const value = useMemo(() => ({ user, login, register, logout, isLoading, isAuthenticated: Boolean(user) }), [user, login, register, logout, isLoading]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

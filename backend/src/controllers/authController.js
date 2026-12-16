@@ -2,10 +2,15 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { successResponse } from '../utils/apiResponse.js';
+import { validateCustomerRegistration } from '../utils/customerAuth.js';
 
-function createToken(userId) {
+function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.startsWith('replace-with-')) throw new AppError('JWT_SECRET is not configured. Set a secure secret in backend/.env.', 503);
+  return secret;
+}
+
+function createToken(userId, secret = getJwtSecret()) {
   return jwt.sign({ id: userId }, secret, { algorithm: 'HS256', expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
 }
 
@@ -14,11 +19,16 @@ function publicUser(user) {
 }
 
 export async function register(req, res) {
-  const { name, email, password } = req.body;
-  if (!name?.trim() || !email?.trim() || !password) throw new AppError('Name, email, and password are required', 400);
-  if (password.length < 8) throw new AppError('Password must be at least 8 characters', 400);
-  const user = await User.create({ name: name.trim(), email: email.trim().toLowerCase(), password });
-  return successResponse(res, { token: createToken(user.id), user: publicUser(user) }, 'Account created', 201);
+  const { name, email, password } = validateCustomerRegistration(req.body);
+  const secret = getJwtSecret();
+  let user;
+  try {
+    user = await User.create({ name, email, password });
+  } catch (error) {
+    if (error.code === 11000) throw new AppError('An account with this email already exists', 409);
+    throw error;
+  }
+  return successResponse(res, { token: createToken(user.id, secret), user: publicUser(user) }, 'Account created', 201);
 }
 
 export async function login(req, res) {
