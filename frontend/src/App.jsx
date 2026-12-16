@@ -18,6 +18,8 @@ const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage.jsx'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage.jsx'));
 const AdminSectionPage = lazy(() => import('./pages/AdminSectionPage.jsx'));
+const AdminStaffPage = lazy(() => import('./pages/AdminStaffPage.jsx'));
+const AdminSettingsPage = lazy(() => import('./pages/AdminSettingsPage.jsx'));
 const AdminCategoriesPage = lazy(() => import('./pages/AdminCategoriesPage.jsx'));
 const AdminProductsPage = lazy(() => import('./pages/AdminProductsPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
@@ -44,11 +46,15 @@ export default function App() {
           <Route element={<StaffProtectedRoute />}>
             <Route element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
-              <Route path="categories" element={<AdminCategoriesPage />} />
-              <Route path="products" element={<AdminProductsPage />} />
-              <Route path="orders" element={<AdminSectionPage section="Orders" />} />
-              <Route path="staff" element={<AdminSectionPage section="Staff Management" />} />
-              <Route path="settings" element={<AdminSectionPage section="Settings" />} />
+              <Route element={<StaffProtectedRoute roles={['admin', 'manager']} />}>
+                <Route path="categories" element={<AdminCategoriesPage />} />
+                <Route path="products" element={<AdminProductsPage />} />
+              </Route>
+              <Route element={<StaffProtectedRoute roles={['admin']} />}>
+                <Route path="orders" element={<AdminSectionPage section="Orders" />} />
+                <Route path="staff" element={<AdminStaffPage />} />
+                <Route path="settings" element={<AdminSettingsPage />} />
+              </Route>
             </Route>
           </Route>
         </Route>

@@ -6,11 +6,11 @@ import {
   listCategories,
   updateCategory,
 } from '../controllers/categoryController.js';
-import { protectAdmin } from '../middleware/authMiddleware.js';
+import { protectManagerOrAdmin } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
-router.use(protectAdmin);
+router.use(protectManagerOrAdmin);
 router.route('/')
   .get(listCategories)
   .post(createCategory);

@@ -3,7 +3,7 @@ import test from 'node:test';
 import jwt from 'jsonwebtoken';
 import Staff from '../src/models/Staff.js';
 import { currentStaff, staffLogin, staffLogout } from '../src/controllers/staffAuthController.js';
-import { protectAdmin } from '../src/middleware/authMiddleware.js';
+import { protectAdmin, protectManagerOrAdmin } from '../src/middleware/authMiddleware.js';
 import { compareStaffPassword, hashStaffPassword, validateStaffLogin } from '../src/utils/staffAuth.js';
 
 function createResponse() {
@@ -136,5 +136,38 @@ test('expired staff sessions and unauthenticated admin API requests are rejected
   await assert.rejects(
     () => protectAdmin({ headers: {} }, createResponse(), () => {}),
     { statusCode: 401, message: 'Authentication required' },
+  );
+});
+
+test('manager sessions can access catalog routes but not admin-only routes', async (t) => {
+  const previousSecret = process.env.JWT_SECRET;
+  const originalFindById = Staff.findById;
+  process.env.JWT_SECRET = 'test-only-jwt-secret-with-adequate-entropy';
+  const manager = {
+    id: 'manager-test-id',
+    role: 'manager',
+    isActive: true,
+    sessionVersion: 2,
+  };
+  Staff.findById = async () => manager;
+  t.after(() => {
+    Staff.findById = originalFindById;
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  });
+
+  const token = jwt.sign(
+    { id: manager.id, sessionVersion: manager.sessionVersion },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' },
+  );
+  const req = { headers: { cookie: `staff_session=${token}` } };
+  let catalogNextCalled = false;
+  await protectManagerOrAdmin(req, createResponse(), () => { catalogNextCalled = true; });
+  assert.equal(catalogNextCalled, true);
+  assert.equal(req.user.role, 'manager');
+  await assert.rejects(
+    () => protectAdmin(req, createResponse(), () => {}),
+    { statusCode: 403 },
   );
 });

@@ -30,6 +30,15 @@ export const staffAuthService = {
   me: () => api.get('/staff-auth/me'),
   logout: () => api.post('/staff-auth/logout'),
 };
+export const staffService = {
+  list: () => api.get('/staff'),
+  create: (details) => api.post('/staff', details),
+  updateStatus: (id, isActive) => api.patch(`/staff/${id}/status`, { isActive }),
+};
+export const settingsService = {
+  get: () => api.get('/settings'),
+  update: (settings) => api.put('/settings', settings),
+};
 export const productService = {
   list: (params) => api.get('/products', { params }),
   getById: (id) => api.get(`/products/${id}`),

@@ -1,7 +1,28 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { settingsService } from '../services/api.js';
+
+const DEFAULT_CONTACT = {
+  address: '18 Whisk Street, Bakery District',
+  phone: '(555) 012-8888',
+  contactEmail: 'hello@threewhiskbakery.com',
+};
 
 export default function Footer() {
+  const [contact, setContact] = useState(DEFAULT_CONTACT);
+  const [contactError, setContactError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    settingsService.get()
+      .then(({ settings }) => { if (active) setContact(settings); })
+      .catch((error) => { if (active) setContactError(error.message || 'Unable to refresh store contact details.'); });
+    return () => { active = false; };
+  }, []);
+
+  const phoneLink = contact.phone.replace(/[^\d+]/g, '');
+
   return (
     <footer className="mt-24 border-t border-white/10 bg-ink text-white">
       <div className="page-shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr]">
@@ -40,9 +61,10 @@ export default function Footer() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-rose">Visit us</p>
           <address className="mt-5 grid gap-3 text-sm not-italic text-white/65">
-            <span className="flex gap-2"><MapPin className="mt-0.5 shrink-0" size={15} /> 18 Whisk Street, Bakery District</span>
-            <a className="flex gap-2 transition hover:text-white" href="tel:+15550128888"><Phone className="shrink-0" size={15} /> (555) 012-8888</a>
-            <a className="flex gap-2 transition hover:text-white" href="mailto:hello@threewhiskbakery.com"><Mail className="shrink-0" size={15} /> hello@threewhiskbakery.com</a>
+            <span className="flex gap-2"><MapPin className="mt-0.5 shrink-0" size={15} /> {contact.address}</span>
+            <a className="flex gap-2 transition hover:text-white" href={`tel:${phoneLink}`}><Phone className="shrink-0" size={15} /> {contact.phone}</a>
+            <a className="flex gap-2 transition hover:text-white" href={`mailto:${contact.contactEmail}`}><Mail className="shrink-0" size={15} /> {contact.contactEmail}</a>
+            {contactError && <span role="status" className="text-xs text-rose/80">Live contact details may be outdated: {contactError}</span>}
           </address>
         </div>
       </div>

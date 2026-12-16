@@ -33,7 +33,12 @@ export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [logoutError, setLogoutError] = useState('');
-  const activeSection = navigation.find(({ to, end }) => (
+  const visibleNavigation = navigation.filter(({ label }) => {
+    if (user?.role === 'admin') return true;
+    if (user?.role === 'manager') return ['Dashboard', 'Categories', 'Products'].includes(label);
+    return label === 'Dashboard';
+  });
+  const activeSection = visibleNavigation.find(({ to, end }) => (
     end ? location.pathname === to : location.pathname.startsWith(to)
   ))?.label || 'Dashboard';
   const initials = user?.name?.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'S';
@@ -72,7 +77,7 @@ export default function AdminLayout() {
         <div className="mt-10">
           <p className="px-3 text-[10px] font-bold uppercase tracking-[.18em] text-ink/40">Workspace</p>
           <nav aria-label="Admin navigation" className="mt-3 space-y-1">
-            {navigation.map(({ label, to, icon: Icon, end }) => (
+            {visibleNavigation.map(({ label, to, icon: Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
