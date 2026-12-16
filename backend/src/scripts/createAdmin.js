@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
-import User from '../models/User.js';
+import Staff from '../models/Staff.js';
 
 const { MONGODB_URI, ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 
@@ -12,10 +12,10 @@ try {
     throw new Error('ADMIN_PASSWORD must be at least 12 characters and must not be a placeholder.');
   }
   await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
-  const existing = await User.findOne({ email: ADMIN_EMAIL.toLowerCase() });
+  const existing = await Staff.findOne({ email: ADMIN_EMAIL.toLowerCase() });
   if (existing) throw new Error('An account with ADMIN_EMAIL already exists. Provisioning does not modify existing users.');
-  const user = await User.create({ name: ADMIN_NAME, email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: 'admin' });
-  console.info(`Administrator provisioned: ${user.email}`);
+  const staff = await Staff.create({ name: ADMIN_NAME, email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: 'admin' });
+  console.info(`Administrator provisioned: ${staff.email}`);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

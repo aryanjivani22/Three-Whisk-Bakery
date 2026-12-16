@@ -3,13 +3,17 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import authRoutes from './routes/authRoutes.js';
+import staffAuthRoutes from './routes/staffAuthRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import { successResponse } from './utils/apiResponse.js';
 import { AppError } from './utils/AppError.js';
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((origin) => origin.trim());
+const configuredOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((origin) => origin.trim());
+const localOrigins = process.env.NODE_ENV === 'production' ? [] : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+const allowedOrigins = [...new Set([...configuredOrigins, ...localOrigins])];
 
 app.disable('x-powered-by');
 app.use(helmet());
@@ -23,6 +27,8 @@ app.get('/api/health', (_req, res) => {
   return successResponse(res, { status: 'ok', database }, 'API is healthy');
 });
 app.use('/api/auth', authRoutes);
+app.use('/api/staff-auth', staffAuthRoutes);
+app.use('/api/categories', categoryRoutes);
 app.use('/api/products', productRoutes);
 app.use(notFound);
 app.use((error, req, res, next) => {

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import StoreLayout from './layouts/StoreLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import StaffProtectedRoute from './components/StaffProtectedRoute.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ShopPage from './pages/ShopPage.jsx';
 import CategoriesPage from './pages/CategoriesPage.jsx';
@@ -13,6 +14,9 @@ import AccountPage from './pages/AccountPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import AdminLoginPage from './pages/AdminLoginPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
+import AdminSectionPage from './pages/AdminSectionPage.jsx';
+import AdminCategoriesPage from './pages/AdminCategoriesPage.jsx';
+import { StaffAuthProvider } from './context/StaffAuthContext.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
@@ -30,10 +34,17 @@ export default function App() {
           <Route path="account" element={<AccountPage />} />
         </Route>
       </Route>
-      <Route path="admin/login" element={<AdminLoginPage />} />
-      <Route element={<ProtectedRoute role="admin" />}>
-        <Route path="admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboardPage />} />
+      <Route path="admin" element={<StaffAuthProvider><Outlet /></StaffAuthProvider>}>
+        <Route path="login" element={<AdminLoginPage />} />
+        <Route element={<StaffProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route path="products" element={<AdminSectionPage section="Products" />} />
+            <Route path="orders" element={<AdminSectionPage section="Orders" />} />
+            <Route path="staff" element={<AdminSectionPage section="Staff Management" />} />
+            <Route path="settings" element={<AdminSectionPage section="Settings" />} />
+          </Route>
         </Route>
       </Route>
       <Route path="/404" element={<NotFoundPage />} />

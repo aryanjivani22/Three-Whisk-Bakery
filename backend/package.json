@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "seed:admin": "node src/scripts/createAdmin.js",
+    "test": "node --test",
     "start": "node src/server.js"
   },
   "dependencies": {
