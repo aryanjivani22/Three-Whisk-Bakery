@@ -10,7 +10,7 @@ export async function protect(req, _res, next) {
   if (!header?.startsWith('Bearer ')) throw new AppError('Authentication required', 401);
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.startsWith('replace-with-')) throw new AppError('JWT_SECRET is not configured', 503);
   try {
-    const { id } = jwt.verify(header.slice(7), process.env.JWT_SECRET);
+    const { id } = jwt.verify(header.slice(7), process.env.JWT_SECRET, { algorithms: ['HS256'] });
     const user = await User.findById(id).select('-password');
     if (!user || !user.isActive) throw new AppError('Account is unavailable', 401);
     req.user = user;
@@ -31,7 +31,7 @@ export async function protectAdmin(req, res, next) {
     }
 
     try {
-      const payload = jwt.verify(sessionCookie.slice(STAFF_SESSION_COOKIE.length + 1), process.env.JWT_SECRET);
+      const payload = jwt.verify(sessionCookie.slice(STAFF_SESSION_COOKIE.length + 1), process.env.JWT_SECRET, { algorithms: ['HS256'] });
       const staff = await Staff.findById(payload.id);
       if (!staff || !staff.isActive || staff.sessionVersion !== payload.sessionVersion) {
         throw new AppError('Session is no longer valid', 401);

@@ -83,8 +83,10 @@ export default function HeroCarousel({ slides, interval = 6500 }) {
             aria-selected={index === activeIndex}
             aria-label={`Show ${slide.heading}`}
             onClick={() => goTo(index)}
-            className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white ${index === activeIndex ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'}`}
-          />
+            className="grid h-6 min-w-6 place-items-center rounded-full focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            <span className={`block h-2 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'}`} />
+          </button>
         ))}
       </div>
 

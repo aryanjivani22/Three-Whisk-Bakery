@@ -260,7 +260,7 @@ export default function AdminCategoriesPage() {
                         <div className="flex items-center gap-3">
                           <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f7f1ec] text-cocoa">
                             {category.image
-                              ? <img src={category.image} alt="" className="h-full w-full object-cover" />
+                              ? <img src={category.image} alt="" width="40" height="40" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                               : <ImageIcon size={17} />}
                           </span>
                           <span className="max-w-40 truncate text-sm font-semibold">{category.name}</span>

@@ -14,7 +14,9 @@ const heroSlides = [
     subtitle: 'Thoughtful pastries, made slowly and shared generously. Find your new favorite in the case.',
     ctaText: "Shop today's bakes",
     ctaLink: '/shop',
-    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=82',
+    image: '/images/hero-bread-1440.webp',
+    imageSrcSet: '/images/hero-bread-640.webp 640w, /images/hero-bread-1440.webp 1440w',
+    mobileImageSrcSet: '/images/hero-bread-320.webp 320w, /images/hero-bread-640.webp 640w, /images/hero-bread-960.webp 960w',
     overlay: 'bg-[linear-gradient(90deg,rgba(41,34,30,.78)_0%,rgba(41,34,30,.42)_48%,rgba(41,34,30,.08)_100%)]',
   },
   {
@@ -24,7 +26,9 @@ const heroSlides = [
     subtitle: 'Elegant celebration cakes and handcrafted details, designed for birthdays, weddings, and everything worth gathering for.',
     ctaText: 'Explore celebration cakes',
     ctaLink: '/shop?category=Cakes',
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1920&q=82',
+    image: '/images/hero-cake-1440.webp',
+    imageSrcSet: '/images/hero-cake-640.webp 640w, /images/hero-cake-1440.webp 1440w',
+    mobileImageSrcSet: '/images/hero-cake-320.webp 320w, /images/hero-cake-640.webp 640w, /images/hero-cake-960.webp 960w',
     overlay: 'bg-[linear-gradient(90deg,rgba(70,43,32,.76)_0%,rgba(70,43,32,.38)_52%,rgba(70,43,32,.05)_100%)]',
   },
   {
@@ -34,7 +38,7 @@ const heroSlides = [
     subtitle: 'Flaky, buttery, and baked in small batches. Discover the seasonal pastries waiting in our bakery case.',
     ctaText: 'Browse pastries',
     ctaLink: '/shop?category=Pastries',
-    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038024a?auto=format&fit=crop&w=1920&q=82',
+    image: '/images/seasonal-pastries.svg',
     overlay: 'bg-[linear-gradient(90deg,rgba(55,39,31,.82)_0%,rgba(55,39,31,.42)_50%,rgba(55,39,31,.08)_100%)]',
   },
 ];

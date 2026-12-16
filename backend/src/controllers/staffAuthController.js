@@ -50,7 +50,7 @@ export async function staffLogin(req, res) {
   const token = jwt.sign(
     { id: staff.id, sessionVersion: staff.sessionVersion },
     getJwtSecret(),
-    { expiresIn: '8h' },
+    { algorithm: 'HS256', expiresIn: '8h' },
   );
   res.cookie(SESSION_COOKIE, token, cookieOptions());
   return successResponse(res, { user: publicStaff(staff) }, 'Signed in');
@@ -61,7 +61,7 @@ export async function currentStaff(req, res) {
   if (!token) throw new AppError('Authentication required', 401);
 
   try {
-    const payload = jwt.verify(token, getJwtSecret());
+    const payload = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] });
     const staff = await Staff.findById(payload.id);
     if (!staff || !staff.isActive || staff.sessionVersion !== payload.sessionVersion) {
       throw new AppError('Session is no longer valid', 401);
@@ -80,7 +80,7 @@ export async function staffLogout(req, res) {
   const token = getSessionToken(req);
   if (token) {
     try {
-      const payload = jwt.verify(token, getJwtSecret());
+      const payload = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] });
       await Staff.updateOne(
         { _id: payload.id, sessionVersion: payload.sessionVersion },
         { $inc: { sessionVersion: 1 } },

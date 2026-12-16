@@ -9,5 +9,6 @@ const categorySchema = new mongoose.Schema({
 }, { timestamps: true });
 
 categorySchema.index({ name: 1 }, { unique: true, collation: { locale: 'en', strength: 2 } });
+categorySchema.index({ createdAt: -1, _id: -1 });
 
 export default mongoose.model('Category', categorySchema);

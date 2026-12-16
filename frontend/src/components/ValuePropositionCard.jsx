@@ -6,7 +6,7 @@ export default function ValuePropositionCard({ icon: Icon, title, description })
       </span>
       <div>
         <h3 className="font-display text-xl text-ink">{title}</h3>
-        <p className="mt-2 text-sm leading-6 text-ink/55">{description}</p>
+        <p className="mt-2 text-sm leading-6 text-ink/75">{description}</p>
       </div>
     </article>
   );

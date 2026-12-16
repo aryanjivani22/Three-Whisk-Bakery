@@ -394,7 +394,7 @@ export default function AdminProductsPage() {
                         <td className="px-5 py-3.5">
                           <div className="flex items-center gap-3">
                             <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f7f1ec] text-cocoa">
-                              {images[0]?.url ? <img src={images[0].url} alt="" className="h-full w-full object-cover" /> : <ImageIcon size={17} />}
+                              {images[0]?.url ? <img src={images[0].url} alt="" width="44" height="44" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <ImageIcon size={17} />}
                             </span>
                             <span className="min-w-0">
                               <span className="block max-w-48 truncate text-sm font-semibold">{product.name}</span>
@@ -494,13 +494,13 @@ export default function AdminProductsPage() {
               <div className="flex flex-wrap gap-2 pt-1">
                 {selectedProductImages.map((image) => (
                   <div key={image.publicId} className="relative h-16 w-16 overflow-hidden rounded-xl bg-white">
-                    <img src={image.url} alt="" className="h-full w-full object-cover" />
+                    <img src={image.url} alt="" width="64" height="64" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     <button type="button" aria-label="Remove current image" onClick={() => removeExistingImage(image.publicId)} className="absolute right-1 top-1 rounded-full bg-ink/75 p-1 text-white"><X size={12} /></button>
                   </div>
                 ))}
                 {newImages.map((image) => (
                   <div key={image.id} className="relative h-16 w-16 overflow-hidden rounded-xl bg-white">
-                    <img src={image.previewUrl} alt="" className="h-full w-full object-cover" />
+                    <img src={image.previewUrl} alt="" width="64" height="64" decoding="async" className="h-full w-full object-cover" />
                     <button type="button" aria-label={`Remove ${image.file.name}`} onClick={() => removeNewImage(image.id)} className="absolute right-1 top-1 rounded-full bg-ink/75 p-1 text-white"><X size={12} /></button>
                   </div>
                 ))}

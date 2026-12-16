@@ -7,11 +7,13 @@ export default function ReviewCard({ review }) {
       <img
         src={review.avatar}
         alt=""
+        width="64"
+        height="64"
         loading="lazy"
         decoding="async"
         className="mx-auto h-16 w-16 rounded-full object-cover ring-4 ring-rose/20"
       />
-      <div className="mt-4 flex justify-center gap-1 text-[#c28a48]" aria-label={`${review.rating} out of 5 stars`}>
+      <div className="mt-4 flex justify-center gap-1 text-[#c28a48]" role="img" aria-label={`${review.rating} out of 5 stars`}>
         {Array.from({ length: 5 }).map((_, index) => (
           <Star key={index} size={16} fill={index < review.rating ? 'currentColor' : 'none'} strokeWidth={1.5} aria-hidden="true" />
         ))}
@@ -20,7 +22,7 @@ export default function ReviewCard({ review }) {
         “{review.description}”
       </blockquote>
       <p className="mt-5 text-sm font-bold text-cocoa">{review.name}</p>
-      <p className="mt-1 text-xs uppercase tracking-[.16em] text-ink/40">Demonstration review</p>
+      <p className="mt-1 text-xs uppercase tracking-[.16em] text-ink/70">Demonstration review</p>
     </article>
   );
 }

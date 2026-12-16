@@ -4,18 +4,25 @@ import { Link } from 'react-router-dom';
 export default function HeroSlide({ slide, active, index }) {
   return (
     <article
-      className={`absolute inset-0 overflow-hidden transition-all duration-700 ease-out ${active ? 'visible opacity-100 scale-100' : 'invisible opacity-0 scale-[1.015]'}`}
+      className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ease-out ${active ? 'visible opacity-100' : 'invisible opacity-0'}`}
       aria-hidden={!active}
     >
-      <img
-        src={slide.image}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
-        loading={index === 0 ? 'eager' : 'lazy'}
-        decoding="async"
-        sizes="100vw"
-      />
+      <picture className="absolute inset-0">
+        {slide.mobileImageSrcSet && (
+          <source media="(max-width: 767px)" srcSet={slide.mobileImageSrcSet} sizes="100vw" />
+        )}
+        <img
+          src={slide.image}
+          srcSet={slide.imageSrcSet}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'low'}
+          decoding={index === 0 ? 'sync' : 'async'}
+          sizes="100vw"
+        />
+      </picture>
       <div className={`absolute inset-0 ${slide.overlay}`} />
       <div className="page-shell relative flex h-full items-center py-14 sm:py-16">
         <div className={`max-w-2xl text-left ${active ? 'hero-copy-active' : 'hero-copy-idle'}`}>

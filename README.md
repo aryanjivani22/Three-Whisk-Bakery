@@ -45,3 +45,26 @@ Product management is available at `/admin/products`. Admin listing uses `GET /a
 ## Security
 
 Never commit real `.env` files or production secrets. Configure a unique JWT secret and strong administrator credentials before deploying.
+
+## Quality assurance
+
+The latest local production-build Lighthouse mobile run used Lighthouse 12.8.2 with simulated network throttling (150 ms RTT, 1,638.4 Kbps, and 4x CPU slowdown):
+
+| Category | Score |
+| --- | ---: |
+| Performance | 97 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+Measured metrics were FCP 1.36 s, LCP 2.63 s, TBT 26 ms, and CLS 0. The HTML and JSON reports are in [`qa/lighthouse-mobile.report.html`](./qa/lighthouse-mobile.report.html) and [`qa/lighthouse-mobile.report.json`](./qa/lighthouse-mobile.report.json). This is a local Lighthouse lab run, not field data; LCP remains slightly above the 2.5 s Core Web Vitals target.
+
+QA also covered storefront and admin layouts at 320, 375, 768, 1024, and 1440 CSS pixels; mobile navigation, category modal, admin sidebar/profile/logout; all 12 backend tests; live staff login/logout and protected-request checks; and live MongoDB category/product create, read, update, delete, duplicate rejection, search, and pagination. The production frontend build passed. MongoDB health reported `connected`; explain plans used the new date/category/status listing indexes and the unique staff email index. Product/category substring searches still rely on case-insensitive regular expressions, so their search predicates are not selectively index-backed at large catalog sizes.
+
+### Remaining production work
+
+- Cloudinary is not configured in this environment. The API safely rejects image uploads when it is unavailable, but successful remote upload/update/deletion could not be verified.
+- The customer JWT is stored in browser `localStorage`; move customer sessions to an HttpOnly cookie before storing real customer accounts.
+- The provisioned administrator password was user-selected and is weak. Rotate it to a unique, randomly generated password before deployment.
+- Orders, Staff Management, and Settings are currently workspace placeholders rather than working management modules.
+- The current environment runs Node 20.15.1, below this repository's declared Node 20.19+ minimum. Use a supported Node version for deployment and release validation.

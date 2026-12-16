@@ -65,7 +65,7 @@ export default function ReviewSlider({ interval = 6000 }) {
 					<h2 className="mt-3 font-display text-4xl text-ink">
 						Loved, one slice at a time.
 					</h2>
-					<p className="mt-3 text-sm text-ink/50">
+					<p className="mt-3 text-sm text-ink/75">
 						Sample customer stories for demonstration
 					</p>
 				</div>
@@ -109,12 +109,14 @@ export default function ReviewSlider({ interval = 6000 }) {
 							aria-selected={index === activeIndex}
 							aria-label={`Show review by ${review.name}`}
 							onClick={() => goTo(index)}
-							className={`h-2 rounded-full transition-all ${
+							className="grid h-6 min-w-6 place-items-center rounded-full"
+						>
+							<span className={`block h-2 rounded-full transition-all ${
 								index === activeIndex
 									? 'w-7 bg-cocoa'
 									: 'w-2 bg-cocoa/25 hover:bg-cocoa/50'
-							}`}
-						/>
+							}`} />
+						</button>
 					))}
 				</div>
 			</div>

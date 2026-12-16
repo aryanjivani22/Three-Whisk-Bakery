@@ -7,6 +7,11 @@ export function StaffAuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (window.location.pathname === '/admin/login') {
+      setIsLoading(false);
+      return undefined;
+    }
+
     let active = true;
     staffAuthService.me()
       .then(({ user: currentUser }) => {

@@ -6,8 +6,8 @@ export default function Footer() {
     <footer className="mt-24 border-t border-white/10 bg-ink text-white">
       <div className="page-shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr]">
         <div>
-          <Link to="/" className="inline-flex items-center gap-3" aria-label="Three Whisk Bakery home">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-rose/25 text-xl text-rose">✳</span>
+          <Link to="/" className="inline-flex items-center gap-3">
+            <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-rose/25 text-xl text-rose">✳</span>
             <span className="font-display text-xl">three whisk<span className="block font-sans text-[9px] font-bold tracking-[.24em] text-rose">BAKERY</span></span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/60">Thoughtful pastries and celebration cakes, baked fresh in small batches with ingredients we believe in.</p>
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="page-shell flex flex-col gap-2 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="page-shell flex flex-col gap-2 py-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Three Whisk Bakery. All rights reserved.</p>
           <p>Fresh bakes, made with care.</p>
         </div>

@@ -6,7 +6,7 @@ import { successResponse } from '../utils/apiResponse.js';
 function createToken(userId) {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.startsWith('replace-with-')) throw new AppError('JWT_SECRET is not configured. Set a secure secret in backend/.env.', 503);
-  return jwt.sign({ id: userId }, secret, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
+  return jwt.sign({ id: userId }, secret, { algorithm: 'HS256', expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
 }
 
 function publicUser(user) {
