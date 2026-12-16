@@ -33,6 +33,11 @@ export const staffAuthService = {
 export const productService = {
   list: (params) => api.get('/products', { params }),
   getById: (id) => api.get(`/products/${id}`),
+  listAdmin: (params) => api.get('/products/admin', { params }),
+  getAdminById: (id) => api.get(`/products/admin/${id}`),
+  create: (formData) => api.post('/products', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  update: (id, formData) => api.put(`/products/${id}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  remove: (id) => api.delete(`/products/${id}`),
 };
 export const categoryService = {
   list: (params) => api.get('/categories', { params }),

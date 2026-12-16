@@ -16,6 +16,7 @@ import AdminLoginPage from './pages/AdminLoginPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 import AdminSectionPage from './pages/AdminSectionPage.jsx';
 import AdminCategoriesPage from './pages/AdminCategoriesPage.jsx';
+import AdminProductsPage from './pages/AdminProductsPage.jsx';
 import { StaffAuthProvider } from './context/StaffAuthContext.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
@@ -40,7 +41,7 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route index element={<AdminDashboardPage />} />
             <Route path="categories" element={<AdminCategoriesPage />} />
-            <Route path="products" element={<AdminSectionPage section="Products" />} />
+            <Route path="products" element={<AdminProductsPage />} />
             <Route path="orders" element={<AdminSectionPage section="Orders" />} />
             <Route path="staff" element={<AdminSectionPage section="Staff Management" />} />
             <Route path="settings" element={<AdminSectionPage section="Settings" />} />

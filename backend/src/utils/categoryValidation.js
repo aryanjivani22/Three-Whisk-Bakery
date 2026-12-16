@@ -1,16 +1,7 @@
 import { AppError } from './AppError.js';
+import { slugify } from './slugify.js';
 
 const ALLOWED_FIELDS = new Set(['name', 'slug', 'description', 'image', 'status']);
-
-export function slugifyCategoryName(value) {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
 
 export function validateCategoryPayload(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -30,7 +21,7 @@ export function validateCategoryPayload(body) {
     throw new AppError('Category slug must be 120 characters or fewer', 400);
   }
   const slugSource = body.slug?.trim() || name;
-  const slug = slugifyCategoryName(slugSource);
+  const slug = slugify(slugSource);
   if (!slug || slug.length > 120) throw new AppError('Enter a valid category slug', 400);
 
   const description = body.description === undefined ? '' : body.description;

@@ -40,6 +40,8 @@ Staff sign-in is handled by `POST /api/staff-auth/login`. It creates an eight-ho
 
 Category management is available at `/admin/categories`. The authenticated `/api/categories` endpoints support create, read, update, and delete; list requests accept `page`, `limit` (maximum 100), and `search` query parameters. Category names and slugs are unique.
 
+Product management is available at `/admin/products`. Admin listing uses `GET /api/products/admin`; product create and update accept multipart forms with up to five JPG, PNG, or WebP images (5 MB each). Configure the three Cloudinary environment variables in `backend/.env` to enable remote image uploads and deletion. The admin API keeps Cloudinary credentials on the backend.
+
 ## Security
 
 Never commit real `.env` files or production secrets. Configure a unique JWT secret and strong administrator credentials before deploying.
